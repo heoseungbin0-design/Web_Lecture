@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>숫자 카운터</title>
+</head>
+<body>
+
+    <h1>숫자 카운터</h1>
+    <h2 id="counter">0</h2>
+
+    <button id="decrease">감소 (-)</button>
+    <button id="reset">초기화</button>
+    <button id="increase">증가 (+)</button>
+
+<script>
+    let count = 0;
+
+    let countText = document.querySelector('#counter');
+    let increaseBtn = document.querySelector('#increase');
+    let decreaseBtn = document.querySelector('#decrease');
+    let resetBtn = document.querySelector('#reset');
+
+    function updateCounter() {
+        countText.textContent = count;
+
+        if (count > 0) {
+            countText.style.color = 'green';
+        } else if (count < 0) {
+            countText.style.color = 'red';
+        } else {
+            countText.style.color = 'black';
+        }
+
+        
+    }
+    increaseBtn.addEventListener('click', function() {
+        count++;
+        updateCounter();
+    });
+    decreaseBtn.addEventListener('click', function() {
+        count--;
+        updateCounter();
+    });
+    resetBtn.addEventListener('click', function() {
+        count = 0;
+        updateCounter();
+    });
+
+
+</script>
+    
+</body>
+</html>
